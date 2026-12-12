@@ -53,13 +53,17 @@ public partial class App : System.Windows.Application
             _trayIconManager?.SetStartupChecked(enabled);
         };
 
-        // Debounced event-driven refresh (zero polling overhead)
-        _debounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
+        // Debounced event-driven refresh (zero idle polling overhead)
+        _debounceTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
         _debounceTimer.Tick += async (_, _) =>
         {
             _debounceTimer.Stop();
             if (_flyoutWindow is not null)
+            {
                 await _flyoutWindow.RefreshAsync(forceFresh: false);
+                if (!_flyoutWindow.IsVisible)
+                    NativeMethods.TrimMemory();
+            }
         };
 
         void TriggerDebouncedRefresh()
@@ -80,32 +84,32 @@ public partial class App : System.Windows.Application
                 _flyoutWindow.RefreshVolumeUi();
         };
 
-        // Trim unused memory-mapped bundle pages 2 seconds after startup / flyout hide
-        _trimTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+        // Trim unused memory pages aggressively 1.5s after startup / flyout hide
+        _trimTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(1500) };
         _trimTimer.Tick += (_, _) =>
         {
             _trimTimer.Stop();
             NativeMethods.TrimMemory();
         };
 
-        // Ultra-lightweight 60s background battery sync (events handle immediate changes -> 0.0% idle CPU)
-        _pollTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(60) };
+        // Poll ONLY while the flyout window is visibly open (0 timers running when minimized -> 0.0% CPU, minimal RAM!)
+        _pollTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(12) };
         _pollTimer.Tick += async (_, _) =>
         {
-            if (_flyoutWindow is not null)
+            if (_flyoutWindow is { IsVisible: true })
                 await _flyoutWindow.RefreshAsync(forceFresh: false);
         };
-        _pollTimer.Start();
 
         _flyoutWindow.VisibilityModeChanged += isVisible =>
         {
-            _pollTimer.Interval = isVisible ? TimeSpan.FromSeconds(10) : TimeSpan.FromSeconds(60);
             if (isVisible)
             {
                 _trimTimer.Stop();
+                _pollTimer.Start();
             }
             else
             {
+                _pollTimer.Stop();
                 _trimTimer.Stop();
                 _trimTimer.Start();
             }
@@ -138,12 +142,10 @@ public partial class App : System.Windows.Application
         if (!e.Args.Contains("--minimized", StringComparer.OrdinalIgnoreCase))
         {
             _flyoutWindow.ShowFlyout();
-            _trimTimer.Start();
         }
-        else
-        {
-            NativeMethods.TrimMemory();
-        }
+
+        // Always run post-startup trim once initial DeviceWatcher enumeration settles
+        _trimTimer.Start();
     }
 
     private void ToggleFlyout()

@@ -772,40 +772,28 @@
                                             <ColumnDefinition Width="Auto" />
                                         </Grid.ColumnDefinitions>
 
-                                        <!-- Device Icon -->
-                                        <Border Grid.Column="0"
-                                                Width="32"
-                                                Height="32"
-                                                CornerRadius="16"
-                                                Margin="0,0,10,0"
-                                                VerticalAlignment="Center">
-                                            <Border.Style>
-                                                <Style TargetType="Border">
-                                                    <Setter Property="Background" Value="{DynamicResource NeutralIconBgBrush}" />
+                                        <!-- Seamless Flush Device Icon (no floating circle) -->
+                                        <TextBlock Grid.Column="0"
+                                                   Text="{Binding CategoryGlyph}"
+                                                   FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                   FontSize="17"
+                                                   Width="26"
+                                                   TextAlignment="Center"
+                                                   VerticalAlignment="Center"
+                                                   Margin="2,0,9,0">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
+                                                    <Setter Property="Opacity" Value="0.72" />
                                                     <Style.Triggers>
                                                         <DataTrigger Binding="{Binding IsConnected}" Value="True">
-                                                            <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+                                                            <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+                                                            <Setter Property="Opacity" Value="1" />
                                                         </DataTrigger>
                                                     </Style.Triggers>
                                                 </Style>
-                                            </Border.Style>
-                                            <TextBlock Text="{Binding CategoryGlyph}"
-                                                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
-                                                       FontSize="14.5"
-                                                       HorizontalAlignment="Center"
-                                                       VerticalAlignment="Center">
-                                                <TextBlock.Style>
-                                                    <Style TargetType="TextBlock">
-                                                        <Setter Property="Foreground" Value="{DynamicResource SecondaryTextBrush}" />
-                                                        <Style.Triggers>
-                                                            <DataTrigger Binding="{Binding IsConnected}" Value="True">
-                                                                <Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
-                                                            </DataTrigger>
-                                                        </Style.Triggers>
-                                                    </Style>
-                                                </TextBlock.Style>
-                                            </TextBlock>
-                                        </Border>
+                                            </TextBlock.Style>
+                                        </TextBlock>
 
                                         <!-- Name + Status -->
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
@@ -1045,20 +1033,15 @@
                                                 <ColumnDefinition Width="Auto" />
                                             </Grid.ColumnDefinitions>
 
-                                            <Border Grid.Column="0"
-                                                    Width="32"
-                                                    Height="32"
-                                                    CornerRadius="16"
-                                                    Background="{DynamicResource AccentSoftBrush}"
-                                                    Margin="0,0,10,0"
-                                                    VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding CategoryGlyph}"
-                                                           FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
-                                                           FontSize="14.5"
-                                                           Foreground="{DynamicResource PrimaryTextBrush}"
-                                                           HorizontalAlignment="Center"
-                                                           VerticalAlignment="Center" />
-                                            </Border>
+                                            <TextBlock Grid.Column="0"
+                                                       Text="{Binding CategoryGlyph}"
+                                                       FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets"
+                                                       FontSize="17"
+                                                       Width="26"
+                                                       TextAlignment="Center"
+                                                       Foreground="{DynamicResource PrimaryTextBrush}"
+                                                       VerticalAlignment="Center"
+                                                       Margin="2,0,9,0" />
 
                                             <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,8,0">
                                                 <TextBlock Text="{Binding Name}"

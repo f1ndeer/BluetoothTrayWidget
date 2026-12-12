@@ -195,13 +195,21 @@ internal static class NativeMethods
     [DllImport("kernel32.dll", SetLastError = true)]
     public static extern bool SetProcessWorkingSetSize(IntPtr hProcess, nint dwMinimumWorkingSetSize, nint dwMaximumWorkingSetSize);
 
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool K32EmptyWorkingSet(IntPtr hProcess);
+
     public static void TrimMemory()
     {
         try
         {
-            GC.Collect(GC.MaxGeneration, GCCollectionMode.Optimized, blocking: false);
+            System.Runtime.GCSettings.LargeObjectHeapCompactionMode = System.Runtime.GCLargeObjectHeapCompactionMode.CompactOnce;
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+            GC.WaitForPendingFinalizers();
+            GC.Collect(GC.MaxGeneration, GCCollectionMode.Aggressive, blocking: true, compacting: true);
+
             using var proc = Process.GetCurrentProcess();
             SetProcessWorkingSetSize(proc.Handle, -1, -1);
+            K32EmptyWorkingSet(proc.Handle);
         }
         catch { }
     }

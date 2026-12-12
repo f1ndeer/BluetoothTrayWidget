@@ -14,6 +14,11 @@
     <RootNamespace>BluetoothTrayWidget</RootNamespace>
     <Authors>BluetoothTrayWidget</Authors>
     <Description>Minimalist Dark-White Windows 10/11 Taskbar Bluetooth &amp; 2.4GHz Widget</Description>
+    <!-- Low-memory GC tuning for minimal Task Manager RAM footprint -->
+    <ServerGarbageCollection>false</ServerGarbageCollection>
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <RetainVMGarbageCollection>false</RetainVMGarbageCollection>
+    <DebugType>none</DebugType>
   </PropertyGroup>
 
   <ItemGroup>

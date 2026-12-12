@@ -77,8 +77,8 @@ public sealed class NativeTaskbarStrip : NativeWindow, IDisposable
     {
         _audioService = audioService;
 
-        // Gentle 2-second sync only checks if TrayNotifyWnd shifted or explorer restarted (0.0% CPU)
-        _syncTimer = new System.Windows.Forms.Timer { Interval = 2000 };
+        // Ultra-low-overhead 5-second layout check (only touches Win32 if tray shifted -> 0.0% CPU)
+        _syncTimer = new System.Windows.Forms.Timer { Interval = 5000 };
         _syncTimer.Tick += (_, _) =>
         {
             if (!_disposed && _isEnabled)
