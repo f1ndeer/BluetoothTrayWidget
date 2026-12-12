@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>BluetoothTrayWidget</AssemblyName>
+    <RootNamespace>BluetoothTrayWidget</RootNamespace>
+    <Authors>BluetoothTrayWidget</Authors>
+    <Description>Minimalist Dark-White Windows 10/11 Taskbar Bluetooth &amp; 2.4GHz Widget</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Page Remove="UI\TaskbarBarWindow.xaml" />
+    <Compile Remove="UI\TaskbarBarWindow.xaml.cs" />
+  </ItemGroup>
+
+</Project>

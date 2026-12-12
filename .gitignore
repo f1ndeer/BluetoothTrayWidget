@@ -1,0 +1,23 @@
+# Build results
+bin/
+obj/
+Release/
+publish/
+
+# Visual Studio & Editor
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.tmp
+*_wpftmp.csproj
+
+# Archives & executables
+*.zip
+*.exe
+*.pdb
+
+# Deprecated files
+UI/TaskbarBarWindow.xaml
+UI/TaskbarBarWindow.xaml.cs
